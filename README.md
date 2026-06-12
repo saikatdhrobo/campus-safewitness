@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Campus SafeWitness
 
-## Getting Started
+Anonymous Incident Reporting Portal for University Campuses.
 
-First, run the development server:
+Built with Next.js 16, TypeScript, Tailwind CSS v4, Shadcn/ui, Prisma v7, PostgreSQL.
+
+## Quick Start
 
 ```bash
+npm install
+cp .env.example .env   # then fill in your DATABASE_URL and JWT_SECRET
+npx prisma db push
+npx tsx prisma/seed.ts
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deploy to Vercel
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Push this repo to GitHub
+2. Go to [vercel.com/new](https://vercel.com/new) and import the repo
+3. Add environment variables:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Name | Value |
+|---|---|
+| `DATABASE_URL` | PostgreSQL connection string from [Neon](https://neon.tech) (free) |
+| `JWT_SECRET` | Run `openssl rand -hex 32` to generate |
 
-## Learn More
+4. Deploy — Vercel auto-detects Next.js and runs `prisma generate` before build
 
-To learn more about Next.js, take a look at the following resources:
+## Default Admin
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+After seeding: `admin@safewitness.edu` / `Admin@123456`
