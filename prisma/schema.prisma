@@ -1,0 +1,96 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  STUDENT
+  SECURITY_OFFICER
+  PROCTOR
+}
+
+enum IncidentCategory {
+  THEFT
+  RAGGING
+  HARASSMENT
+  VANDALISM
+  BURGLARY
+  ASSAULT
+  SUSPICIOUS_ACTIVITY
+  OTHER
+}
+
+enum IncidentStatus {
+  PENDING
+  INVESTIGATING
+  RESOLVED
+}
+
+model User {
+  id           String   @id @default(uuid()) @db.Uuid
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  role         Role
+  department   String?
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  reports        IncidentReport[]
+  investigations InvestigationLog[]
+  auditLogs      AuditLog[]
+
+  @@map("users")
+}
+
+model IncidentReport {
+  id             String           @id @default(uuid()) @db.Uuid
+  trackingToken  String           @unique @map("tracking_token")
+  userId         String?          @map("user_id") @db.Uuid
+  user           User?            @relation(fields: [userId], references: [id])
+  category       IncidentCategory
+  description    String
+  location       String
+  attachmentUrls String[]         @map("attachment_urls")
+  status         IncidentStatus   @default(PENDING)
+  isAnonymous    Boolean          @default(true) @map("is_anonymous")
+  createdAt      DateTime         @default(now()) @map("created_at")
+  updatedAt      DateTime         @updatedAt @map("updated_at")
+
+  investigations InvestigationLog[]
+
+  @@index([status])
+  @@index([category])
+  @@index([createdAt])
+  @@map("incident_reports")
+}
+
+model InvestigationLog {
+  id          String           @id @default(uuid()) @db.Uuid
+  reportId    String           @map("report_id") @db.Uuid
+  officerId   String           @map("officer_id") @db.Uuid
+  report      IncidentReport   @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  officer     User             @relation(fields: [officerId], references: [id])
+  notes       String?
+  actionTaken String           @map("action_taken")
+  createdAt   DateTime         @default(now()) @map("created_at")
+
+  @@index([reportId])
+  @@index([officerId])
+  @@map("investigation_logs")
+}
+
+model AuditLog {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  user      User     @relation(fields: [userId], references: [id])
+  action    String
+  ipAddress String?  @map("ip_address")
+  metadata  Json?
+  timestamp DateTime @default(now())
+
+  @@index([userId])
+  @@index([timestamp])
+  @@map("audit_logs")
+}
