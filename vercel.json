@@ -7,8 +7,5 @@
     "deploymentEnabled": {
       "master": true
     }
-  },
-  "env": {
-    "JWT_SECRET": "@jwt-secret"
   }
 }
