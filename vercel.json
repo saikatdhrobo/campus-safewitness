@@ -1,0 +1,14 @@
+{
+  "framework": "nextjs",
+  "buildCommand": "npx prisma generate && npx next build --webpack",
+  "outputDirectory": ".next",
+  "installCommand": "npm install",
+  "git": {
+    "deploymentEnabled": {
+      "master": true
+    }
+  },
+  "env": {
+    "JWT_SECRET": "@jwt-secret"
+  }
+}
